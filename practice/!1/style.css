@@ -1,0 +1,457 @@
+*{
+    padding: 0;
+    margin: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: rgb(242, 235, 227);
+}
+
+.navbar {
+    position: relative;
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+    background-color: #041123;
+}
+
+.nav-container{
+    display: flex;
+    position: relative;
+    justify-content: space-between;
+    border-bottom: 1px solid rgb(6, 9, 82);
+    max-width: 1200px;    /* เพิ่มตรงนี้ (ไม่บังคับ): จำกัดความกว้างเนื้อหาเมนูไม่ให้กระจายไปติดขอบจอเกินไป */
+    margin: 0 auto;       /* เพิ่มตรงนี้ (ไม่บังคับ): จัดกลุ่มเมนูให้อยู่ตรงกลางหน้าจอ */
+    padding: 20px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 50px;
+    margin-top: 2%;
+    /* align-items: center; */
+}
+
+.nav-logo{
+    color: white;
+    margin: 2%;
+}
+
+.nav-menu a {
+    text-decoration: none;
+}
+
+.nav-menu li {
+    list-style: none;
+    color: white;
+}
+
+.nav-background {
+    position: absolute;
+    z-index: -1;
+}
+
+.nav-btn{
+    text-decoration: none;
+    border: 1px solid white;
+    display: inline-flex;    /* สั่งให้แท็ก a ทำงานเป็นกล่อง และเปิดใช้ Flexbox */
+    justify-content: center; /* จัดตัวอักษรให้อยู่กึ่งกลางแนวนอน */
+    align-items: center;     /* จัดตัวอักษรให้อยู่กึ่งกลางแนวตั้ง */
+    padding: 1px 20px;
+    color: white;
+    transition: 0.3s;
+}
+
+.nav-btn:hover{
+    background-color: white;
+    color: black;
+}
+
+.header-background {
+    position: absolute;   /* แยกเลเยอร์ออกจากโครงสร้างปกติ */
+    top: 0;               /* เพิ่มตรงนี้: ดันรูปขึ้นไปสนิทขอบบนสุดของเว็บ ทะลุไปหลัง Navbar */
+    left: 0;              /* เพิ่มตรงนี้: ชิดขอบซ้ายสุด */
+    width: 100%;         /* เปลี่ยนตรงนี้จาก 1536px เป็น 100vw: เพื่อให้รูปกว้างเต็มหน้าจอตลอดเวลา ไม่ว่าจอจะเล็กหรือใหญ่ */
+    height: 600px;        /* เพิ่มตรงนี้: กำหนดความสูงของพื้นที่รูปภาพสีน้ำเงินตามที่คุณต้องการ */
+    object-fit: cover;    /* เพิ่มตรงนี้: ป้องกันไม่ให้รูปคลื่นเบี้ยวหรือยืดเสียสัดส่วน */
+    z-index: -1;          /* อยู่ชั้นหลังสุด */
+}
+
+.header-text-container {
+    margin: 10vh;
+    margin-left: 30vh;
+}
+
+
+.header-text-container .header {
+    color: white;
+    font-size: 60px;
+}
+
+.header-btn{
+    margin-top: 20px;
+}
+
+.header-btn-start{
+    padding: 16px;
+    font-size: 18px;
+    color: white;
+    background-color: blue;
+    border: none;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.header-btn-view {
+    padding: 16px;
+    font-size: 18px;
+    border: none;
+    background: none;
+    border: 1px solid white;
+    color: white;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.header-btn-start:hover{
+    background-color: white;
+    color: black;
+}
+
+.header-btn-view:hover{
+    color: black;
+    background-color: white;
+}
+
+#main-two{
+    background-color: rgb(242, 235, 227);
+    margin-top: 180px;
+}
+
+.main-container{
+    display: flex;
+    /* background-color: #fdfdfd; */
+    width: 300px;
+    height: 200px;
+}
+
+.main-text{
+    background-color: white;
+    height: 40vh;
+    width: 80vh;
+    margin-left: 30vh;
+}
+
+.sub-heading{
+    position: relative;
+    padding-left: 16px; /* เว้นพื้นที่ด้านซ้ายไว้ให้สี่เหลี่ยมสีฟ้ามาอยู่ */
+    color: #666666;
+}
+
+.sub-heading::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%); /* จัดให้อยู่กึ่งกลางแนวตั้งพอดีข้อความ */
+    width: 8px;
+    height: 8px;
+    background-color: #0052cc;
+}
+
+.main-text-one{
+    margin: 35px;
+}
+
+.main-text-two{
+    margin: 35px;
+    margin-top: 70px;
+}
+
+.sub-text{
+    margin-top: 20px;
+    font-size: 23px;
+}
+
+.trusted-container{
+    margin-top: 30px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.trusted-track{
+    display: flex;
+    gap: 50px;
+    width: max-content;
+    animation: scroll 20s linear infinite;
+}
+
+.trusted-track img {
+    height: 30px;
+}
+
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.btn-schedule {
+    padding: 14px;
+    font-size: 18px;
+    color: white;
+    background-color: blue;
+    border: none;
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.btn-schedule:hover {
+    background-color: #041123;
+}
+
+.hero-container {
+    margin-left: 35vh;
+    margin-top: 50px;
+    font-size: 23px;
+}
+
+.sub-text-header {
+    font-size: 43px;
+    margin-top: 20px;
+}
+
+.hero-header{
+    margin-bottom: 30px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 24px;
+    background-color: rgb(242, 235, 227);
+    padding: 40px 40px 40px 0;
+    width: 1000px;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 4px;
+    padding: 32px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02); /* ปรับเงาให้บางลงตามภาพใหม่ */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.icon-box {
+    background-color: #edf2ff;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.icon-box svg {
+    width: 100%;
+    height: auto;
+}
+
+.card h1 {
+    font-size: 20px;
+    margin: 0 0 12px 0;
+    font-weight: 600;
+}
+
+.card p {
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.6;
+    color: #666666;
+}
+
+#main-three {
+    width: 100%;
+    height: 125vh;
+    background-color: white;
+}
+
+.main-three-container {
+    margin-left: 255px;
+}
+
+.main-three-sub-heading {
+    margin-top: 20px;
+}
+
+.delete-text {
+    color: white;
+}
+
+.btn-book {
+    padding: 14px;
+    font-size: 18px;
+    color: white;
+    background-color: blue;
+    border: none;
+    transition: 0.4s;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.btn-book:hover {
+    background-color: rgb(20, 3, 78);
+   
+}
+
+.main-three-card {
+    display: flex;
+    width: 990px;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.traditional-card {
+    background-color: rgb(248, 244, 241);
+    height: 535px;
+    width: 500px;
+}
+
+.traditional-card-header {
+    margin: 30px;
+    font-size: 32px;
+    font-weight: 500;
+}
+
+.traditional-card-list {
+    margin-left: 50px;
+    font-size: 16px;
+}
+
+.traditional-card-list ul li {
+    font-weight: 300;
+    margin-top: 12px; 
+}
+
+.traditional-card-img {
+    width: 500px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.united-card {
+    background-color: #041123;
+    height: 535px;
+    width: 500px;
+    color: white;
+}
+
+.united-card-header {
+    margin: 30px;
+    font-size: 32px;
+    font-weight: 500;
+}
+
+.united-card-list {
+    margin-left: 50px;
+    font-size: 16px;
+}
+
+.united-card-list ul li {
+    font-weight: 300;
+    margin-top: 12px; 
+}
+
+.united-card-img {
+    width: 500px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.main-four-container {
+    margin-left: 255px;
+}
+
+.delete-text-sub {
+    color: rgb(242, 235, 227);
+}
+
+.comment-card-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 24px;
+    background-color: rgb(242, 235, 227);
+    padding: 40px 40px 40px 0;
+    width: 1000px;
+}
+
+.comment-text{
+    font-size: 20px;
+}
+
+.comment-card{
+    background-color: white;
+    width: 350px;
+    height: 290px;
+    padding: 30px;
+}
+
+.card-acc{
+    margin-top: 39px;
+}
+
+.card-acc-second{
+    margin-top: 60px;
+}
+
+@media (max-width: 1285px){
+    .comment-card-container{
+       grid-template-columns: repeat(2, 1fr); /* บนแท็บเล็ตเหลือ 2 คอลัมน์ */
+    }
+}
+
+@media (max-width: 1270px){
+    #main-three {
+        width: 100%;
+        height: 200vh;
+        background-color: white;
+    }
+
+    .main-three-card{
+        display: block;
+    }
+
+    .fix-head{
+        width: 400px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+    }
+}
+
+@media(max-width: 1244px){
+    .card-container {
+        grid-template-columns: repeat(2, 1fr); /* บนแท็บเล็ตเหลือ 2 คอลัมน์ */
+        width: 700px;
+    }
+}
+
+@media(max-width: 1140px){
+    .comment-card-container{
+       grid-template-columns: repeat(1, 1fr); 
+    }
+}
+
+/* @media(max-width: 1240px){
+    .card-container {
+    grid-template-columns: repeat(1, 1fr); /* บนแท็บเล็ตเหลือ 2 คอลัมน์ */
